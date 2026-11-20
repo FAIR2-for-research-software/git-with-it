@@ -10,6 +10,7 @@ exercises: 2
 - What can you expect from this course?
 - How do I use the command line?
 - How can I edit files at the command line?
+- How do I configure Git globally and locally?
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -18,32 +19,36 @@ exercises: 2
 - Find out something interesting about other participants.
 - Understand the way in which you are expected to behave and interact with other participants.
 - Have an overview of the content and material that will be covered.
+- Pair up with another participant to collaborate with during this workshop.
 - Basic command line navigation.
 - Basic use of `nano` editor.
-- Pair up with another participant to collaborate with during this workshop.
+- Understand how to configure Git and the difference between `global` and `local` configuration.
+- How to ignore files either "globally" or "locally".
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
 [Git][git] is, in 2025, the most widely used version control system by far. It was developed by Linus Torvalds to manage
 [Linux kernel][linux] development and since then has exploded. Websites such as [GitHub][gh] and [GitLab][gl], both
-types of Forge[^1], facilitate asynchronous collaboration on common code bases and underpin many, many software projects
+types of Forge[^1], facilitate asynchronous collaboration on common code bases[^2] and underpin many, many software projects
 from enterprise grade such as the increasingly popular language [Rust][rustGitHub] through to niche products such as
-[Snapcast][snapcast] or Android apps for tracking your exercise such as [OpenTracks][openTracks][^2].
+[Snapcast][snapcast] or Android apps  such as [OpenTracks][openTracks], a privacy respecting for fitness activity tracker.
 
 Git and Forges are wonderful tools for
 collaboration. However, because of the complexities of version controlling software in distributed, collaborative
 environments the tool itself, Git, has become quite complex. There are many different tasks that one may wish to
 undertake and often several different ways of achieving these.
 
-It's relatively easy to get the hang of the _basics_ of working with [Git][git] on your own or with small groups to work
+It's relatively easy to get the hang of the _basics_ of working with [Git][git] on your own or with small groups who work
 collaboratively on code development. If you aren't already familiar with these basics then this course isn't for you
 (yet!) and you would benefit from an introductory course such as [Git, GitHub through GitKraken : From Zero to
 Hero!][zeroHero] or the [Software Carpentry : Version Control with Git][swCarpentryGit]. This course aims to show you
 some of the more involved ways to use Git in a collaborative environment.
 
-Most of the ways in which collaboration can be eased is through a better understanding of how Git works and by
-maintaining clean and focused commits which make the task of reviewing work easier for those you are collaborating with
-(which often includes your self).
+Most of the ways in which collaboration can be eased is through a better understanding of how Git works which helps you
+to
+maintain a clean and focused history of commits. This makes the task of reviewing work easier for those you are
+collaborating with and for people new to the codebase or returning to it after a break makes it easier to understand
+_why_ changes have been made (**NB** this will often include your future self!).
 
 ## Code of Conduct
 
@@ -77,10 +82,10 @@ Once paired up please add details to the [Collaborative Notepad][collab_notepad]
 ## Pair Programming
 
 The aim of pairing up is _not_ to divide the tasks between people. There are a few exceptions but for most tasks you
-should work with your partner to solve each of the challenges, but with one person at the "driving seat" making the
-changes to the code as required (and you should take it in turns to do the "driving").
+should work with your partner to solve each of the challenges, but with one person in the "driving seat" making the
+changes to the code as required (you should take it in turns to do the "driving").
 
-You should discuss what you think the solution should be as you work through the challenges.
+You should discuss with each other what you think the solution should be as you work through the challenges.
 
 This is a software development technique known as [Pair Programming][pairprogramming] and by discussing the solutions
 you will hopefully come away with a better understanding of the material.
@@ -89,11 +94,11 @@ you will hopefully come away with a better understanding of the material.
 
 ## Getting to Know Each Other
 
-In order to break the ice and find out something about the other participants on this course, please think about a
-situation BVC (**B**efore **V**ersion **C**ontrol) where you might have had a problem that Version Control would have
+In order to break the ice and find out something about the other participants on this course think about a
+situation BVC (**B**efore **V**ersion **C**ontrol) where you encountered a problem that Version Control would have
 prevented. This might be deleting files by mistake or making changes to code that broke your programme and not being
 unable to undo them. Alternatively you could describe a mistake you've made AVC (**A**fter  **V**ersion **C**ontrol)
-where you perhaps committed to the wrong branch or deleted something.
+where you perhaps committed to the wrong branch or deleted something you didn't mean to.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -102,7 +107,7 @@ where you perhaps committed to the wrong branch or deleted something.
 ## In-Person
 
 If the course is being run in person please describe the situation to the person or people sat next to you. Write your
-answer in the collaborative pad under a heading with your name.
+answer in the [collaborative notepad][collab_notepad] under a heading with your name.
 
 :::::::::::::::::::::::::::::::::
 
@@ -110,13 +115,13 @@ answer in the collaborative pad under a heading with your name.
 
 ## Online
 
-If you are participating online please write down your names of pairs and provide an answer in the collaborative notepad.
+If you are participating online please write down your names of pairs and provide an answer in the [collaborative notepad][collab_notepad].
 
 :::::::::::::::::::::::::::::::::
 
 :::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: instructor
 
-Before the start of the course you should setup the [collaborative pad][collab_notepad] where participants can answer
+Before the start of the course you should setup the [collaborative notepad][collab_notepad] where participants can answer
 questions and collaborate.
 
 If running the course online you should have a list of participants and have paired them off at random.
@@ -188,7 +193,21 @@ cd ~/work
 You can create directories with `mkdir` (`m`a`k`e `dir`ectory), the `-p` flag ensures the parent directories exist.
 
 ``` bash
-mkdir ~/work/git
+mkdir -p ~/work/git/git-with-it
+```
+
+The `!$` variable expands to the last argument of the previous command so you can easily `cd` into a directory after
+creating (or nested directories) by typing `cd !$`. Hitting `<Return>` once expands this so you have to hit `<Return>`
+twice to change directory.
+
+```bash
+cd !$
+```
+
+You can easily return to the previous directory using `cd -`
+
+```bash
+cd -
 ```
 
 #### Tab Completion
@@ -206,21 +225,27 @@ tests/  tmp/
 
 #### Redirection
 
-This course uses the redirection pipes `>` to "pipe" what is on the left of the symbol into the file given on the
+This course uses the redirection pipes to "pipe" what is on the left of the symbol into the file given on the
 right side. A single `>` will over-write any contents in the file if it already exists. If you want to append something
 to a file you can use `>>` instead.
 
+```bash
+echo "Hello world!" > ~/work/git/git-with-it/new_file.txt
+echo "\nThis line will be appended" >> ~/work/git/git-with-it/new_file.txt
+cat ~/work/git/git-with-it/new_file.txt
+```
+
 #### History
 
-Bash keeps a record of the commands you use in its `history`. You can view _all_ your history by simply typing
-`history`.
+Bash keeps a record of the commands you use in its history (locate in the `~/.bash_history` file). You can view _all_
+your history by simply typing `history`.
 
 ```bash
 history
 ...
 cd work
 mkdir git
-git clone git@github.com:FAIR2-for-research-software/python-maths
+git clone git@github.com:FAIR2-for-research-software/git-with-it
 ```
 
 You can recall previous commands using the `Ctrl + p` or the Up arrow, each press takes you to the `p`revious command in
@@ -239,8 +264,9 @@ of `Ctrl + r` will go the previous match.
 There are a lot of useful key chords that have evolved over the years which make navigating on the command line easier
 and faster. They have been collected into the [Readline library][readline].
 
-These are available not just in Bash but many other command line interfaces (CLI) and learning them will make you
-quicker when working at the command line. A useful [cheatsheet][readlinecheat] is available.
+These are available not just in Bash but many other command line interfaces (CLI) and learning them will make it
+quicker for you when working at the command line. A useful [cheatsheet][readlinecheat] is available which you can
+bookmark for reference.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -287,6 +313,20 @@ These options will be used whenever you use `nano`. You can alternatively place 
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
+## Create a Git repository
+
+In order to follow along in the next section we will create a Git repository locally.
+
+::::::::::::::::::::::::::::::::::::: callout
+
+```bash
+mkdir -p ~/tmp/git-with-it
+cd !$
+git init
+```
+
+::::::::::::::::::::::::::::::::::::::::::::::::
+
 ## Git Configuration
 
 Git configuration comes in two forms, "global" and "local" and is courtesy of some simple text files.
@@ -309,7 +349,7 @@ history live. Within this directory you will find a `.git/config` file which is 
 repository. **Configuration options defined locally over-ride global configuration options**.
 
 There are two ways of modifying either the global or local configuration, using the Command Line `git config <options>`
-or by editing either the global (`~/.gitconfig`) or local (`git/config`) files.
+or by editing either the global (`~/.gitconfig` / `~/.config/git/config`) or local (`git/config`) files.
 
 ### `git config`
 
@@ -318,10 +358,19 @@ what file should be modified and is typically either `global` or `local`. You ca
 config --list` and you can optionally restrict it to show either the `--global` or `--local` configuration.
 
 ``` bash
-git config --list
-git config --list --local
-git config --list --global
+git config list
+git config list --local
+git config list --global
 ```
+
+If you want to look at a specific configuration option use `git config get <config.option>`
+
+```bash
+git config get user.email
+a.n.other@sheffield.ac.uk
+```
+
+#### Modifying Configuration options
 
 Adding values requires a bit of understanding about the structure of the configuration file, a very simple example is
 shown below.
@@ -339,28 +388,32 @@ shown below.
 ```
 
 Sections are in square brackets with names, e.g. `[user]` or `[core]`. Fields then have key and value pairs e.g. the
-`name` value is set to `A N Other` the `email` address is `a.n.other@sheffield.ac.uk` and the `editor` is set to `nano`
+`name` value is set to `A N Other`, the `email` address is `a.n.other@sheffield.ac.uk`, the `editor` is set to `nano`
 and so forth.
 
 To modify values at the command line you need to know the section and the key you want to change, these are combined to
 give the third argument `user.email` and you then provide the value you want it to be as the fourth argument. For
 example to change the email address in the global configuration you would.
 
+The following modifies the `user.email` and `user.name` in the `local` scope (remember local configuration options
+override global ones)
+
 ``` bash
-git config --global user.email a.other@sheffield.ac.uk
-git config --global user.name "Neil Shephard"
+git config set --local user.email a.other@sheffield.ac.uk
+git config set --local user.name "A N Other"
 ```
 
 ::::::::::::::::::::::::::::::::::::: callout
 
 ## Where are my configuration files?
 
-You can always lookup the location of configuration options using the following command which shows the file in which each
-configuration is set as the first column of output.
+If you want to edit configuration files directly you may be wondering where to find the file to edit for the particular
+setting. You can always lookup the location of each configuration option using the following command which shows the
+file in which each configuration is set as the second column of output (the first shows whether it is a `local` or
+`global` configuration option).
 
 ``` bash
-git config --list  --show-scope --show-origin
-
+git config list --show-scope --show-origin
 ```
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
@@ -368,11 +421,12 @@ git config --list  --show-scope --show-origin
 ### Editing config files
 
 You can also edit both the local (`.git/config`) and global (`~/.gitconfig` / `~/.config/git/config`) files directly to
-set configuration options and this can at times be much quicker.
+set configuration options which you may find more convenient and faster (you can see the configuration options in the
+editor and modify them directly without having to search through the printed output).
 
 For example if we wanted to configure Git so that the order in which branches are listed is by the most recent commit we
-could add the following to our `~/.gitconfig` using `nano`, which will result in branches being listed in reverse
-chronological order when you `git branch --list`.
+could add the following to our global configuration file (`~/.gitconfig` / `~/.config/git/config` using `nano`, which
+will result in branches being listed in reverse chronological order when you `git branch --list`.
 
 ``` bash
 [branch]
@@ -396,9 +450,9 @@ git config --global core.editor nano
 :::::::::::::::::::::::::::::::::
 :::::::::::::::::::::::: solution
 
-## Solution 2 - Editing `~/.gitconfig`
+## Solution 2 - Editing `~/.gitconfig` / `~/.config/git/config`
 
-You could alternatively edit the `~/.gitconfig` file directly and add the following lines
+You could alternatively edit the `~/.gitconfig` / `~/.config/git/config` file directly and add the following lines.
 
 ``` bash
 [core]
@@ -411,9 +465,10 @@ You could alternatively edit the `~/.gitconfig` file directly and add the follow
 ### Aliases
 
 A very useful configuration option available is the ability to set [aliases][gitaliases] for Git. This means you can
-create short-cuts to complex commands. Aliases live under the `[alias]` section of the global (`.gitconfig`) or local
-(`.git/config`) configuration files (although you can set them on a per repository basis too if you want). They can be
-set at the command line with `git config --[global|local] alias.<shortcut> <command>` .
+create short-cuts to complex commands. Aliases live under the `[alias]` section of the global (`~/.gitconfig` /
+`~/.config/git/config`) or local (`.git/config`) configuration files (although you can set them on a per repository
+basis too if you want). They can be set at the command line with `git config --[global|local] alias.<shortcut>
+<command>` .
 
 If you wanted to save a few key strokes and set `sw` as an alias for `switch` globally you would.
 
@@ -425,11 +480,11 @@ As with other configuration options you can also edit the configuration files di
 
 ::::::::::::::::::::::::::::::::::::: challenge
 
-## Challenge 2 - Set a &nbsp; `git log` &nbsp; alias
+## Challenge 2 - Set a &nbsp; `git log` &nbsp; alias globally
 
 `git log` shows the history of commits on the current branch, but its default is quite verbose. Fortunately there are a
-_lot_ of options to modify the output such as adding colour, shortening dates and including a graph and make it all fit
-on a single line. You can see all the options in the manual ([`git log --help`][gitlog])
+_lot_ of options to modify the output such as adding colour, shortening dates, including a graph and making the commit
+message fit on a single line. You can see all the options in the manual ([`git log --help`][gitlog])
 
 Rather than having to remember all the options and type them out each time you can set an alias that stores the options
 _you_ want and can be called instead.
@@ -438,21 +493,21 @@ For this exercise add the following set of log options to a global alias of your
 a `l`og `o`ne `l`ine but you are free to set it to whatever you want, e.g. `lp`)
 
 ``` bash
-log --graph --pretty=format:"%C(yellow)%h\\ %C(green)%ad%Cred%d\\ %Creset%s%Cblue\\ <%cn>" --decorate
+log --graph --pretty=format:"%C(yellow)%h\ %C(green)%ad%Cred%d\ %Creset%s%Cblue\ <%cn>" --decorate
 ```
 
-**NB** - Because there are double-quotes in this command you will if using the command line solution have to enclose all
-of the above in single quotes.
+**NB** - Because there are double-quotes in this command you will, if using the command line, solution have to enclose
+  all of the above in single quotes.
 
 :::::::::::::::::::::::: solution
 
-## Solution 1 - Edit &nbsp; `~/.gitconfig`
+## Solution 1 - Edit &nbsp; `~/.gitconfig` / `~/.config/git/config`
 
 You can set the alias `lol` to the above `git log` options by editing `~/.gitconfig` and adding the following
 
 ``` bash
 [alias]
-    lol = log --graph --pretty=format:"%C(yellow)%h\\ %C(green)%ad%Cred%d\\ %Creset%s%Cblue\\ <%cn>" --decorate
+    lol = log --graph --pretty=format:"%C(yellow)%h\ %C(green)%ad%Cred%d\ %Creset%s%Cblue\ <%cn>" --decorate
 ```
 
 :::::::::::::::::::::::::::::::::
@@ -460,10 +515,11 @@ You can set the alias `lol` to the above `git log` options by editing `~/.gitcon
 
 ## Solution 2 - Use &nbsp; `git config`
 
-You could also set this alias at the command line
+You could also set this alias at the command line, but remember you need to encapsulate the command in single quotes.
 
 ``` bash
-git config --global alias.lol 'log --graph --pretty=format:"%C(yellow)%h\\ %C(green)%ad%Cred%d\\ %Creset%s%Cblue\\ <%cn>" --decorate'
+git config --global alias.lol 'log --graph --pretty=format:"%C(yellow)%h\ %C(green)%ad%Cred%d\ %Creset%s%Cblue\ <%cn>"
+--decorate'
 ```
 
 :::::::::::::::::::::::::::::::::
@@ -480,7 +536,8 @@ a fire alarm...
 push`](https://cknoll.github.io/images/2025-09-git-fire/git-gommit-push-leave-building.png)
 
 Whilst humorous its not the best advice as there are [problems][git_commit_problems] with this approach. You can
-however, as noted in the linked blog, set an alias for this which makes it quick and easy to save your changes.
+however, as noted in the linked blog, set an alias for this which makes it quick and easy to save your changes to a new
+branch called `emergency-backup`.
 
 ``` bash
 git config --global alias.fire '!git switch -c emergency-backup && git commit -a -m "emergency commit" && git push -u origin emergency-backup'
@@ -492,10 +549,10 @@ git config --global alias.fire '!git switch -c emergency-backup && git commit -a
 
 The [`.gitignore`][gitignore] file does exactly what you might expect it to, it contains lists of directories and files
 that should be ignored by Git. To save having to write out the path to each and every file the format accepts
-[patterns][gitignorepatterns]. This file, like many others uses `#` as a comment, to use a `#` in a file name you
-therefore need to escape it with the `\` slash. A `*` matches anything but slashes and leading/trailing `**` match
-all directories (leading) or everything within a directory (trailing). For more details refer to [Git Ignore
-Patterns][gitignorepatterns].
+[patterns][gitignorepatterns]. This file, like many other programming languages uses `#` as a comment, to use a `#` in a
+file name you therefore need to escape it with the `\` slash. A `*` matches anything but slashes and leading/trailing
+whilst `**` match all directories (leading) or everything within a directory (trailing). For more details refer to [Git
+Ignore Patterns][gitignorepatterns].
 
 It is often sensible to ensure data files are not included in your repository. What these files might be depends on what
 work you are doing. Common files to exclude are `.csv` for text files `.RData` for files from [R][r] and `.pkl` are the
@@ -529,46 +586,6 @@ applied consistently across anyone who works on the project or a fork of it (sin
 up-stream). You therefore have to remember to stage and commit changes to the file just as you would other files in the
 repository.
 
-::::::::::::::::::::::::::::::::::::: challenge
-
-## Challenge 3
-
-In your pairs work together to exclude _all_ files with the extension, `.RData`, `.csv` and `.pkl` and the `.DS_Store/`
-directory from being added to repositories by editing and adding changes to your global `.gitignore` file.
-
-**NB** The wildcard symbol `*` is required to ensure _any_ file, no matter what comes before the extension is ignored,
-e.g. `*.csv`.
-
-:::::::::::::::::::::::: solution
-
-## Solution
-
-### Update the global `.gitignore`
-
-The following lines added to `~/.gitignore` / `~/.config/git/ignore` / `~/Library/Preferences/` /
-`C:\Users\<username>\.gitconfig` will ignore the directory and files.
-
-```output
-.DS_Store/
-*.csv
-*.pkl
-*.RData
-```
-
-Stage and commit the changes to `.gitignore` and push to GitHub.
-
-``` bash
-git add .gitignore
-git commit -m "chore: Ignoring .csv and .pkl files"
-git push
-```
-
-Pull requests are created on GitHub.
-
-:::::::::::::::::::::::::::::::::
-
-::::::::::::::::::::::::::::::::::::::::::::::::
-
 ## Cloning Repositories
 
 We're now going to put all of this together working in your pairs go through cloning a repository and making some
@@ -580,7 +597,7 @@ changes to the local configuration as well as making a few changes to the reposi
 
 In your pairs you should decide who is to take on each of the two roles. There isn't much between them in terms of
 what you will be doing as you are working through the challenges and solutions together but one person needs to be the
-**repository owner** and one person needs to be a **collaborator**.
+**Repository Owner** and one person needs to be a **collaborator**.
 
 Follow the instructions below under each section. If you have any questions please do not hesitate to ask.
 
@@ -588,11 +605,11 @@ Follow the instructions below under each section. If you have any questions plea
 
 ## Clone the repository (**Both**)
 
-You both now need to clone the repository locally (_not_ on GitHub).
+You both now need to clone the repository locally (do _not_ fork on GitHub).
 
 Click on the _Code_ button at [Python Maths][pythonmaths] and then the _SSH_ tab. Copy the URL. If you want to clone the
-work to `~/work/git/` then in a terminal run the following commands (be wary of copy and pasting them `<owners_id>`
-needs replacing)
+work to `~/work/git/` then in a terminal run the following commands. This clones the repository `cd`'s into it and
+fetches the branches `divide`, `multiply` and `ns-rse/merge-conflict`
 
 ``` bash
 cd ~/work/git
@@ -604,8 +621,8 @@ git fetch origin {divide,multiply,ns-rse/merge-conflict}
 ### Edit `.git/config` (**Both**)
 
 **Both** users should now edit the `.git/config` file and modify line 7 where the `url` of the `origin` is defined and
-replace `ns-rse` with the GitHub username of the person who will be the **Repository Owner**. For example if the repository
-owner uses the `alice_and_bob` username on GitHub it should read.
+replace `FAIR2-for-research-software` with the GitHub username of the person who will be the **Repository Owner**. For
+example if the repository owner uses the `alice_and_bob` username on GitHub it should read.
 
 ``` bash
  [remote "origin"]
@@ -665,6 +682,79 @@ The **Collaborator** should receive an email invitation to collaborate and shoul
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
+Now that you have cloned the repository locally we will create a Python Virtual environment using [uv][uv].
+
+1. Go to the [uv install][uv_install] page and install `uv` (you can also do this using your systems package manager if
+   it is available).
+2. Navigate to your cloned repository (e.g. `cd ~/work/git/hub/ns-rse/python-maths`)
+3. Create a [virtual environment][uv_venv] `uv venv --python 3.14`
+4. Follow the instructions to activate the environment (`source .venv/bin/activate` under GNU/Linux and OSX or
+`.venv\Scripts\activate` in Windows Powershell).
+5. Install the package with `uv pip install -e . --group dev`.
+
+You should now be able to run the following commands.
+
+```shell
+python --version
+pre-commit --version
+```
+
+::::::::::::::::::::::::::::::::::::: challenge
+
+## Challenge 3
+
+In your pairs work together to...
+
+1. _Globally_ exclude the `.DS_Store/` directory from being added to repositories by editing and adding changes to your
+   global `.gitignore` file.
+2. _Locally_ exclude _all_ files with the extension, `.RData`, `.csv` and `.pkl` by editing the `.gitignore` file in the
+`python-maths` repository. **NB** Only one person needs to do this and they should do so on a branch called
+   `update-gitignore` which you can create using `git switch -c update-gitignore`.
+
+Work together on both solutions.
+
+**NB** The wildcard symbol `*` is required to ensure _any_ file, no matter what comes before the extension is ignored,
+e.g. `*.csv`.
+
+:::::::::::::::::::::::: solution
+
+## Solution
+
+### Update the global `.gitignore`
+
+Both of you should add the following to the global `.gitignore` file (`~/.gitignore` / `~/.config/git/ignore` /
+`~/Library/Preferences/` / `C:\Users\<username>\.gitconfig`) will ignore the directory and files.
+
+```output
+.DS_Store/
+```
+
+### Update the local `.gitignore`
+
+In the cloned repository edit `.gitignore` to exclude data files, optionally include a comment
+
+```output
+# Exclude possible data files
+*.csv
+*.pkl
+*.RData
+```
+
+Create a branch called `update-gitignore`, stage and commit the changes and push to GitHub.
+
+``` bash
+git switch -c update-gitignore
+git add .gitignore
+git commit -m "chore: Ignoring .csv and .pkl files"
+git push
+```
+
+Pull requests are created on GitHub.
+
+:::::::::::::::::::::::::::::::::
+
+::::::::::::::::::::::::::::::::::::::::::::::::
+
 ::::::::::::::::::::::::::::::::::::: callout
 
 ## Update Metadata
@@ -672,8 +762,10 @@ The **Collaborator** should receive an email invitation to collaborate and shoul
 If desired you can between you update the Metadata in `pyproject.toml`. It is important to have accurate Metadata in this
 file because if you ever publish your package to [Python Package Index (PyPI)][pypi] it will be used.
 
-To update the metadata create a branch and update lines 12 and 13 with your names and email addresses. Push the changes,
-create a pull request and merge the changes.
+To update the metadata create a branch and update lines 12 and 13 with your names and email addresses. Also modify lines
+29 and 30 to reflect the account owner.
+
+Push the changes, create a pull request and merge the changes.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -717,4 +809,7 @@ share and update changes to the code base (although they are [mirrored on GitHub
 [snapcast]: https://mjaggard.github.io/snapcast/
 [sourcehut]: https://sourcehut.org/
 [swCarpentryGit]: https://swcarpentry.github.io/git-novice/
+[uv]: https://docs.astral.sh/uv
+[uv_install]: https://docs.astral.sh/uv/getting-started/installation/
+[uv_venv]: https://docs.astral.sh/uv/pip/environments/
 [zeroHero]: https://srse-git-github-zero2hero.netlify.app
