@@ -24,7 +24,7 @@ exercises: 2
 
 ## Branches
 
-Branches are key to working with version control as they allow the development of new features or fixing of bugs without
+Branches are key to working with Git as they allow the development of new features or fixing of bugs without
 touching the current working version of code. New features and bug fixes are then merged into the `main` branch to
 update the code base, but what is a branch?
 
@@ -36,7 +36,7 @@ from parent "branches". An intuitive model of this is shown in the figure below.
          }
 }%%
     gitGraph
-       accTitle: Simple Git Branches
+       accTitle: {Simple Git Branches}
        accDescr {Basic GitHub Branches with the main branch showing five commits and a branch forking off at the
        third commit with two commits of its own.}
        commit id: "0-472f101"
@@ -77,23 +77,8 @@ You can change branches by using `git switch <branchname>`.
 
 ## Challenge 1: What is the first and last commit on branch &nbsp; `divide`?
 
-Using the `python-maths` repository you have cloned edit the `.git/config` as shown below and fetch the `divide`,
-`multiply` and `ns-rse/branches`.
-
-``` bash
-[remote "upstream"]
-    url = git@github.com:ns-rse/python-maths.git
-    fetch = +refs/heads/*:refs/remotes/upstream/*
-```
-
-Fetch the branches from `upstream` with the following
-
-``` bash
-git fetch upstream {divide,multiply,ns-rse/merge-conflict}
-git checkout --track upstream/divide
-```
-
-Now look up the first and last commit of the `divide` branch.
+Using the `python-maths` repository you have cloned switch to the `divide` and look at the commit history to find the
+first and last commit on the `divide` branch
 
 What are the commit hashes, commit messages, date and committers' names?
 
@@ -161,16 +146,11 @@ From the `git log` graph we see the first and last commits were:
 
 ## Challenge 2: What commit did the &nbsp; `multiply` &nbsp; branch diverge from &nbsp; `main` &nbsp;?
 
-Again using the `python-maths` repository switch to the `multiply` branch.
+Again using the `python-maths` use the `git lol` alias find the commit at which `multiply` diverged from `main`. How
+many commits have been made on the `main` branch?
 
-``` bash
-git checkout --track upstream/multiply
-```
-
-Use `git log --graph --pretty` to find the commit at which `multiply` diverged from `main`. How many commits have been
-made on the `main` branch?
-
-**Hint** You will need to find `ns-rse/multiply` in the commit messages and follow the line backwards.
+**Hint** You will need to find `ns-rse/multiply` in the commit messages. Commits are denoted by `*`. You will have to go
+back a number of lines through the history of commits.
 
 :::::::::::::::::::::::: solution
 
@@ -221,26 +201,27 @@ have been made on the `multiply` branch.
 
 ## `switch` v's `checkout`
 
-`git switch` was introduced in [Git
+[`git switch`][git_switch] was introduced in [Git
 v2.23.0](https://github.blog/2019-08-16-highlights-from-git-2-23/#experimental-alternatives-for-git-checkout) along with
-`git restore` to provide two separate commands for the functionality that was originally available in `git checkout`.
-`git checkout` still exists and allows you to which could "switch" branches, including creating
+[`git restore`][git_restore] to provide two separate commands for the functionality that was originally available in
+[`git checkout`][git_checkout].
+[`git checkout`][git_checkout] still exists and allows you to which could "switch" branches, including creating
 branches using the `--branch`/`-b` flag, and change ("restore") individual files with `git checkout [treeish] --
 <filename>` (more on this later).
 
-Splitting this functionality means that `git switch` is solely for `switch`ing branches (including creating them with
-the `-c` flag) whilst `git restore` is solely concerned with `restore`ing files but it is destructive, i.e. you can lose
-work, and we will cover its use later the `git revert` command as an alternative.
+Splitting this functionality means that [`git switch`][git_switch] is solely for `switch`ing branches (including
+creating them with the `-c` flag) whilst [`git restore`][git_restore] is solely concerned with `restore`ing files but it
+is destructive, i.e. you can lose work, and we will cover its use later the `git revert` command as an alternative.
 
-`git checkout` has not been deprecated though and is still available and many people still use it as old habits die
-hard.
+[`git checkout`][git_checkout] has not been deprecated though and is still available and many people still use it as old
+habits die hard.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
 ## Working with Branches
 
-The `git switch` command is the common method for working with branches. It allows you to create and switch between
-branches along with a few other tasks.
+The [`git switch`][git_switch] command is the common method for working with branches these days. It allows you to
+create and switch between branches along with a few other tasks.
 
 To list the branches that are available you can just type `git branch` or optionally include the `--list` option. In the
 `python-maths` repository you  have cloned you should see a number of branches listed. The branch you are currently
@@ -282,6 +263,7 @@ ensure it is up-to-date.
 ``` bash
 git switch main
 git pull
+git switch -c ns-rse/test
 ```
 
 This means you can omit the explicit statement of which branch you wish to use as the basis for the new branch,
@@ -312,11 +294,14 @@ about. With this information it is very easy to look up the relevant Issue and f
 
 In the `python-maths` repository you have cloned and setup on GitHub there are issue templates.
 
-In your pairs assign the `01 Add zero division exception and test` to one person and the `02 Add a square root function
-and test` to the other person.
+In your pairs assign the `03 Add Zero Division Exception` to one person and the `04 Add Square Root Function` to the
+other person.
 
 Work through the tasks adding the necessary code, saving, staging and committing your changes then pushing to `origin`
-(GitHub). **The issues contain all the code you need and it can be copy and pasted into files.**
+(GitHub).
+
+**The issues contain all the code you need and it can be copy and pasted into files. If you make mistakes
+though use ammend and fixups to correct earlier mistakes.**
 
 **NB** Please note the comment about holding back on merging the Square Root work, there will be conflicts
 that need resolving.
@@ -363,8 +348,9 @@ resolving. This is by design and we will resolve them later.
 
 ### Deleting branches
 
-Branches are typically short lived as they are created to address small focused pieces of work such as fixing a bug or
-implementing a new feature before being merged into the `main` branch. Over time you will accrue a number of redundant,
+Branches are typically short lived as they should be created to address small, focused pieces of work such as fixing a
+bug or implementing a new feature before being merged into the `main` branch. Over time you will accrue a number of
+redundant,
 out-dated branches and it is therefore good practice to delete unwanted branches after they have been merged.
 
 You can not delete a branch you currently have checked out so you must first checkout an alternative branch. Typically
@@ -464,7 +450,7 @@ delete head branches_".
 
 A branch is a history of commits and you can use `git log` to see the commit history (and customise the output to make
 it easier to read as we have already done), but what if you wanted to look at the state of the branch at a previous
-point in time? Well because Git has kept track of everything you can do that and the command to do so is `git checkout`
+point in time? Well because Git has kept track of everything you can do that and the command to do so is [`git checkout`][git_checkout]
 which takes a "reference" as an argument. So far you have been using branch names as references but commit hashes are
 also references and so can be used to checkout the state of the repository in the past.
 
@@ -473,7 +459,7 @@ also references and so can be used to checkout the state of the repository in th
          }
 }%%
     gitGraph
-       accTitle: Simple Git Branches
+       accTitle: {Position of HEAD in a Git branch}
        accDescr {A linear Git History on the main branch showing the position of HEAD.}
        commit id: "0-472f101"
        commit id: "1-51816d6"
@@ -517,14 +503,14 @@ Have you lost your head because it is now `detached`? No, `HEAD` is just a speci
 commit (tags are the same) and it is a short hand way of referring to a commit, what has happened is that Git has moved
 the commit `HEAD` points to from `8-a40cef8` to `4-8ec389a`. If you make changes to this branch they will be lost when
 you switch back to the `8-a40cef8` commit and you are told you can do this with `git switch -`. If you want to make
-changes and save them from commit `4-8ec389a` you are advised to create a new branch to do so.
+changes and save them from commit `4-8ec389a` you should follow the advice and create a new branch to do so.
 
 ::::::::::::::::::::::::::::::::::::: callout
 
 ## Work in Progress
 
-If you try to `git checkout` whilst you have unstaged changes you are likely to hit an error about changes being
-overwritten.
+If you try to [`git checkout`][git_checkout] whilst you have unstaged changes you are likely to hit an error about
+changes being overwritten.
 
 ``` bash
 error: Your local changes to the following files would be overwritten by checkout:
@@ -546,8 +532,11 @@ We're going to cover switching branches whilst working later on.
 
 - Look at the history of the `python-maths` repository and find out who the author of commit `585287a` was (there are
   several ways of doing this).
-- Checkout this commit and look at the contents of the file `tests/test_add.py` (you can use `cat tests/test_add.py`).
+- Checkout this commit and look at the contents of the file `tests/test_add.py`.
 - Switch back to `HEAD`, has anything changed in the `tests/test_add.py` file?
+
+**Hint** You may want to use the `cat` command to show the contents of the `tests/test_add.py` file when you checkout
+different commits, type `cat tests/test_add.py` and its contents are shown.
 
 :::::::::::::::::::::::: solution
 
@@ -610,7 +599,7 @@ The `tests/test_add.py` file no longer exists on the `HEAD` of the `main` branch
 
 ## Checkout Anything
 
-You are not restricted to switch to commits on the same branch you are currently on. You can checkout any commit in
+You are not restricted to switch to commits on the same branch you are currently on. You can checkout _any_ commit in
 the history as long as you know the commit hash.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
@@ -622,14 +611,14 @@ no longer exists, but imagine you wanted to compare a file between branches or c
 branches and try and hold in your head what the file looked like on one branch whilst you look at the other. That would
 probably be very challenging.
 
-Fortunately Git can help you here with `git diff`. This takes one or two arguments, which are commits or references that
-you want to compare. If only one argument is given it compares the currently checked out commit to the supplied
-commit/reference.
+Fortunately Git can help you here with [`git diff`][git_diff]. This takes one or two arguments, which are commits or
+references that you want to compare. If only one argument is given it compares the currently checked out commit to the
+supplied commit/reference.
 
 Thus to compare the `HEAD` of the `divide` branch you would
 
 ```bash
-git switch ns-rse/1-zero-divide-exception
+git switch main
 git diff 585287a
 # Equivalent to...
 git diff HEAD 585287a
@@ -644,29 +633,29 @@ git diff 585287a -- tests/test_add.py
 
 ## Ooops! I Did It Again
 
-Nothing to do with Britney Spears but you are at some stage likely to commit changes to the wrong branch. This can
+Nothing to do with [Britney Spears][oops] but at some stage you may commit changes to the wrong branch. This can
 easily happen when starting to work on an issue without first creating a new branch to contain the work and you commit
 the changes to either the `main` branch, which is often protected so you won't be able to push your changes, or the last
-branch you were working on.
+branch you were working on. You protected the `main` branch of `python-maths` on GitHub earlier.
 
 ### `git reset`
 
-One way to solve this with Git is to `git reset` the branch to which you have just mistakenly made the commit. This
+One way to solve this with Git is to `git reset` the branch to which you have just mistakenly made the commit to. This
 removes reference to the changes from the Git history but leaves the changes to the files in place and they appear as
 `unstaged` files. It is ideal if you have only _one_ commit you wish to `reset`.
 
-#### Relative Refs
+#### Relative References
 
-Normally you are working on the `HEAD` of a branch which is the most recent commit that has been made along with any
-staged, but uncommitted changes. Git has a simple way of referring to previous commits relative to `HEAD` using the `~`
-(tilde) character and counting backwards.
+We covered briefly relative references but didn't explain them fully. Normally you are working on the `HEAD` of a branch
+which is the most recent commit that has been made along with any staged, but uncommitted changes. Git has a simple way
+of referring to previous commits relative to `HEAD` using the `~` (tilde) character and counting backwards.
 
 ``` mermaid
 %%{init: {'theme': 'base', 'gitGraph': {'rotateCommitLabel': true}
          }
 }%%
     gitGraph
-       accTitle: Simple Git Branches
+       accTitle: {Relative References in Git History}
        accDescr {Relative references on the main branch with 9 commits showing the commit hash and the reference relative to the HEAD.}
        commit id: "0-472f101" tag: "~8"
        commit id: "1-51816d6" tag: "~7"
@@ -707,7 +696,7 @@ For a detailed exposition of `git reset` see the excellent [Atlassian | Git rese
 - Switch to the `main` branch of the `pytest-maths` repository.
 - Create a new file using `echo "# This is TODO list" > TODO.md`
 - Stage and commit the file to the `main` branch of your repository. **NB** to do this you may have to disable the
-  `pre-commit` checks with the `-n` flag, i.e. `git commit -n`.
+  `pre-commit` checks with the `-n` flag, i.e. `git commit -n ...`.
 
 Ooops you've just committed to the `main` branch which is protected so you can't push your changes. Now move the commit
 to a new branch so you can push them.
@@ -752,7 +741,7 @@ git commit -n -m "docs: Adding a todo file"
 git log              # Note the commit of the mistaken hash
 git checkout HEAD~1    # Checkout the previous commit on the main branch
 git switch -c ns-rse/todo
-git cherrypick <hash>
+git cherrypick <hash>  # Copies the given commit
 git switch main
 git reset --hard HEAD~1
 ```
@@ -767,7 +756,7 @@ git reset --hard HEAD~1
 
 <!-- A third similar option is checkout the previous commit _before_ you added the file by mistake, create the -->
 <!-- `<github_user>/contributing` branch, and copy the `CONTRIBUTING.md` file from the `HEAD` of `main` using -->
-<!--  `git restore` and _then_ remove the commit from main. -->
+<!--  [`git restore`][git_restore] and _then_ remove the commit from main. -->
 
 <!-- ``` bash -->
 <!-- # TODO get commit hash of last commit -->
@@ -790,8 +779,9 @@ git reset --hard HEAD~1
 <!-- as if you try to switch branches you will be told that this would over-write the changes to the files you  -->
 <!-- have just modified and unstaged and you don't want to lose your work. -->
 
-<!-- The solution here is to use `git stash` to temporarily store the unstaged changes, switch branches to the  -->
-<!-- target branch they should be on, and you can then un-stash them (known as `pop`ing) onto the correct branch. -->
+<!-- The solution here is to use [`git stash`][git_stash] to temporarily store the unstaged changes, switch branches -->
+<!-- to the target branch they should be on, and you can then un-stash them (known as `pop`ing) onto the correct -->
+<!-- branch. -->
 
 ::::::::::::::::::::::::::::::::::::: callout
 
@@ -862,11 +852,12 @@ Whilst you could `git commit --ammend`, use `--fixup` or `rebase -i` to commit y
 
 ### `git stash`
 
-`git stash` allows you to save your current changes in a temporary location and then reverts to the last commit
-(`HEAD`). This allows you to move about (`git switch`) to other branches and undertake work. There are lots of options to
-`git stash` but the basics are pretty straight-forward. You start by `git stash push` (the `push` is actually optional)
-and you can include a `--message` that explains what the stash contains, you are told if this has worked and on what
-branch the stash was made and can then switch branches, pull down changes, create a new branch and do something
+[`git stash`][git_stash] allows you to save your current changes in a temporary location and then reverts to the last
+commit (`HEAD`). This allows you to move about ([`git switch`][git_switch]) to other branches and undertake work. There
+are lots of options to [`git stash`][git_stash] but the basics are pretty straight-forward. You start by `git stash
+push` (the `push` is actually optional) and you can include a `--message` that explains what the stash contains, you are
+told if this has worked and on what branch the stash was made and can then switch branches, pull down changes, create a
+new branch and do something
 different.
 
 #### 1. Stash `CONTRIBUTING.md`
@@ -1043,15 +1034,15 @@ git branch -D {<github-username>/citation, <github-username>/todo}
 You can `git stash apply` to `pop` a stash but leave it in the stash list. This might be useful if you want to apply the
 stashed changes to several branches you are working on.
 
-There are a lot of useful things `git stash` can be used for. Refer to the help pages (`git stash --help`) for more
-information as well as the Further Resources.
+There are a lot of useful things [`git stash`][git_stash] can be used for. Refer to the help pages (`git stash --help`)
+for more information as well as the Further Resources.
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::: callout
 
 ## References - a revelation
 
-Whilst we have focused on consolidating our understanding of branches in this introductory episode there have been hints
+Whilst we have focused on consolidating our understanding of branches in this episode there have been hints
 as to the _true_ nature of branches in Git, have you worked out what this is yet?
 
 Internally Git does not have branches at all! Branches are merely a reference to a series of commits and each commit in
@@ -1070,7 +1061,7 @@ This was a revelation that came to me as I wrote the material for this Episode a
   point at which it forked from its parents.
 - Branches can be easily created, merged and deleted.
 - Commits all have references and Git can move you between these references using `git commit` or compare them using
-  `git diff`.
+  [`git diff`][git_diff].
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -1080,3 +1071,8 @@ This was a revelation that came to me as I wrote the material for this Episode a
 
 [atlassian_git_reset]: https://www.atlassian.com/git/tutorials/undoing-changes/git-reset
 [gh-help]: https://docs.github.com/en
+[git_checkout]: https://git-scm.com/docs/git-checkout
+[git_diff]: https://git-scm.com/docs/git-diff
+[git_restore]: https://git-scm.com/docs/git-restore
+[git_switch]: https://git-scm.com/docs/git-switch
+[oops]: https://www.youtube.com/watch?v=CduA0TULnow
