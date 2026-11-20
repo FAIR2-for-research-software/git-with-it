@@ -2,24 +2,27 @@
 title: Setup
 ---
 
-## Git
+## Setup
 
-There are many Git clients (porcelains) out there and many Integrated Development Environments (IDEs) support Git
-actions and facilitate using the bewildering array of options, but this course teaches the Command Line Interface (CLI)
-to Git as it means we have a consistent interface to teach the _principles_ that you can take away to your own choice of
-Git client. Below there are instructions for installing Git on each of the three most common operating systems.
+There are many Git clients (sometimes referred to as porcelains) available and many Integrated Development Environments
+(IDEs) support Git and GitHub natively to facilitate using Git during your daily work. This course teaches the Command Line
+Interface (CLI) to Git as it means we have a consistent interface to teach the _principles_ that you can take away to
+your own choice of Git client. There are three setup tasks that we ask you complete **before** attending the course if
+you are attending an in-person session.
 
-Please complete these setup tasks **before** attending the course. If you have any issues getting setup please either
-contact an instructor in advance or arrive early and seek assistance from an instructor.
+- Installing Git
+- Setting up a GitHub account
+- Creating SSH keys and adding them to your GitHub account.
+
+If you are attending an in-person session please take the time to complete these _before_ attending. If you have any
+issues getting setup please either contact an instructor in advance or arrive early and seek assistance from an instructor.
 
 <!-- ## Example Repository -->
 
 <!-- This course uses a GitHub Template that you will, in small groups, create a copy of and collaborate on. Using -->
 <!-- this template and setting it up is part of the course, you do not need to set it up in advance. -->
 
-::::::::::::::::::::::::::::::::::::::: discussion
-
-## Install Git
+## Installing Git
 
 As this is a course about using [Git][git] you will need to have it installed on your computer. If you're already using
 Git then the chances are high you already have it installed or it may be integrated into your Integrated Development
@@ -30,6 +33,12 @@ will guide you through installation on different Operating Systems. The principl
 (client) that you choose (e.g. [GitKraken][gitkraken]), including IDEs such as [VSCode][vscode], PyCharm,
 [RStudio][rstudio] and [Emacs][emacs], although not all will support all of the functions introduced here (e.g. the
 RStudio Git interface is very basic).
+
+::::::::::::::::::::::::::::::::::::::: challenge
+
+## Install Git
+
+Instructions for installing [Git][git] on common operating systems are below.
 
 :::::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -102,15 +111,15 @@ sudo emerge -av dev-vcs/git
 
 :::::::::::::::::::::::::
 
-## GitHub
+## GitHub Account
 
 You will also need an account on [GitHub][gh]. If you do not already have one please
 [register](https://github.com/signup), if you have an academic email address such as `@<institute>.ac.uk` or
-`@<institute.edu>` then registering with this address will give you access to a few more features.
+`@<institute.edu>` then registering with it will give you access to a few more features, but it is not essential.
 
 ## SSH Keys
 
-::::::::::::::::::::::::::::::::::::::: discussion
+::::::::::::::::::::::::::::::::::::::: challenge
 
 ## ESSENTIAL
 
