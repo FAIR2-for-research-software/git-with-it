@@ -6,7 +6,6 @@ exercises: 2
 
 :::::::::::::::::::::::::::::::::::::: questions
 
-- How do I configure Git globally and locally?
 - How do we keep our repository and history clean?
 - What are atomic commits?
 - How do I avoid `Fixing typo` commits?
@@ -15,9 +14,6 @@ exercises: 2
 
 ::::::::::::::::::::::::::::::::::::: objectives
 
-- Command line configuration of Git.
-- Manually editing Git configuration files.
-- Use `.gitignore` to avoid adding unnecessary files.
 - Understand the concept of Atomic commits.
 - Amending and fixing commits.
 - Squashing commits.
@@ -42,7 +38,7 @@ git log --oneline
 ```
 
 Here six commits have been made for adding the `xyz` function, writing tests that pass, adding docstrings to the
-function and correcting some spelling mistakes. But all of these pertain to one issue/task, namely adding the `xyz`
+function and correcting some spelling mistakes. But all of these pertain to _one_ issue/task, namely adding the `xyz`
 function. As the work is self-contained and we've not added to any other files they could be a single commit.
 
 Git has a few functions to help here and we'll go through those in turn.
@@ -56,18 +52,29 @@ git switch -c ns-rse/amend-fixup-tutorial
   Switched to a new branch 'ns-rse/amend-fixup-tutorial'
 ```
 
-We  will create a `CONTRIBUTING.md` to the repository, you can either copy and paste the following `edit` line or you
-can use `nano CONTRIBUTING.md` to add the file.
+We  will add a `CONTRIBUTING.md` to the repository, you can either copy and paste the following `echo` line into your
+terminal and hit `<Return>`
 
 ``` bash
 echo "# Contributing\n\nTo contribute please make a fork of this repository, make your changes and open a Pull Request." > CONTRIBUTING.md
-git add CONTRIBUTING.md
-git commit -m "docs: Ask for PRs via fork in CONTRIBUTING.md\n"
 ```
 
+ you
+can use `nano CONTRIBUTING.md` to paste the text below to the file.
+
+```markdown
+# Contributing
+
+To contribute please make a fork of this repository, make your changes and open a Pull Request.
+```
+
+Stage (/add) the new file and make a commit then check the log-history.
+
 ``` bash
+git add CONTRIBUTING.md
+git commit -m "docs: Add CONTRIBUTING.md requesting PRs via fork"
 git lol
-  01191a2 (HEAD -> ns-rse/amend-fixup-tutorial) docs: Ask for PRs via fork in CONTRIBUTING.md
+  01191a2 (HEAD -> ns-rse/amend-fixup-tutorial) docs: Add CONTRIBUTING.md requesting PRs via fork
 ```
 
 ::::::::::::::::::::::::::::::::::::: callout
@@ -91,24 +98,31 @@ To contribute please make a fork of this repository, make your changes and open 
 
 Sometimes you will have made a commit and then realise that you want to add more to it or perhaps you forgot to run your
 test suite and find that on running it your tests fail so you needed to make a correction. In this example we want to be
-more explicit about how to report bugs.
+more explicit about how to report bugs. Copy the following, but modify it and replace `<user-name>` with the account you
+have setup up this repository on in your pairs.
 
 ``` bash
-echo "Bug reports are also welcome please create an [issue](https://github.com/<user-name>/python-maths/issues).\n" >> CONTRIBUTING.md
+echo "\n\nBug reports are also welcome please create an [issue](https://github.com/<user-name>/python-maths/issues).\n" >> CONTRIBUTING.md
+```
+
+You can also use `nano CONTRIBUTING.md` and copy the following text in, separating it from the previous text with a
+blank line.
+
+```markdown
+Bug reports are also welcome please create an [issue](https://github.com/<user-name>/python-maths/issues).
 ```
 
 We could add a new commit for this.
 
 ``` bash
-git add -u
+git add -u .
 git commit -m "docs: Add link directing to GH issues for reporting bugs"
 ```
 
 ``` bash
 git lol
   9f0655b 2026-02-23 (HEAD -> ns-rse/amend-fixup-tutorial) docs: Add link directing to GH issues for reporting bugs
-  01191a2 2026-02-23 docs: Ask for PRs via fork in CONTRIBUTING.md
-  e075bdb 2026-02-16 (origin/main, origin/HEAD, main) Merge pull request #27 from ns-rse/pre-commit-ci-update-config [Neil Shephard]
+  01191a2 2026-02-23 docs: Add CONTRIBUTING.md requesting PRs via fork
 ```
 
 ...and there is nothing wrong with that. However, Git history can get long and complicated when there are lots of small
@@ -132,20 +146,21 @@ prompted to save changes, Git does that for you).
 ``` bash
 docs: Adding CONTRIBUTING.md
 
-- Ask for contributions via a fork and pull request
-- Link to GitHub issues for reporting bugs
+- request PRs via fork
+- link to GitHub issues for reporting bugs
 ```
 
 If we look at commit history we now only have one commit.
 
 ``` bash
 git lol
-  a8eb76e 2026-02-23 (HEAD -> ns-rse/amend-fixup-tutorial) docs: Adding CONTRIBUTING.md [Neil Shephard]
-  e075bdb 2026-02-16 (origin/main, origin/HEAD, main) Merge pull request #27 from ns-rse/pre-commit-ci-update-config [Neil Shephard]
+  a8eb76e 2026-02-23 (HEAD -> ns-rse/amend-fixup-tutorial) docs: Adding CONTRIBUTING.md <Neil Shephard>
 ```
 
 We now have one commit which contains the new `CONTRIBUTING.md` file with all the changes we wished to have in the file
-in the first place and our Git history is slightly more compact.
+in the first place and our Git history is slightly more compact. Note that the commit hash has changed. For the first
+commit it was `01191a2` and it is now `a8eb76e` this is because Git keeps a record of the original commit in the
+background but doesn't show it and creates a new commit and hash for the ammended commit.
 
 ### `git commit --fixup`
 
@@ -157,16 +172,15 @@ here. Git has a solution though in the form of `git commit --fixup` command whic
 Let's add a few empty commits to our `amend-fixup-tutorial` branch to so we can do this.
 
 ``` bash
-git commit --allow-empty -m "Empty commit for demonstration purposes"
-git commit --allow-empty -m "Another empty commit for demonstration purposes"
+git commit --allow-empty -m "Empty commit 1"
+git commit --allow-empty -m "Empty commit 2"
 ```
 
 ```bash
 git lol
-  fc667f7 2026-02-23 (HEAD -> ns-rse/amend-fixup-tutorial) Another empty commit for demonstration purposes [Neil Shephard]
-  6dc5179 2026-02-23 Empty commit for demonstration purposes [Neil Shephard]
-  a8eb76e 2026-02-23 docs: Adding CONTRIBUTING.md [Neil Shephard]
-  e075bdb 2026-02-16 (origin/main, origin/HEAD, main) Merge pull request #27 from ns-rse/pre-commit-ci-update-config [Neil Shephard]
+  fc667f7 2026-02-23 (HEAD -> ns-rse/amend-fixup-tutorial) Empty commit 2 <Neil Shephard>
+  6dc5179 2026-02-23 Empty commit 1 <Neil Shephard>
+  a8eb76e 2026-02-23 docs: Adding CONTRIBUTING.md <Neil Shephard>
 ```
 
 Now let's expand our `CONTRIBUTING.md` file further.
@@ -189,11 +203,10 @@ but it hasn't yet been combined into that commit.
 
 ```bash
 git lol
-  1e4dd47 - 2026-02-23 (HEAD -> ns-rse/amend-fixup-tutorial) fixup! docs: Adding CONTRIBUTING.md [Neil Shephard]
-  fc667f7 - 2026-02-23 Another empty commit for demonstration purposes [Neil Shephard]
-  6dc5179 - 2026-02-23 Empty commit for demonstration purposes [Neil Shephard]
-  a8eb76e - 2026-02-23 docs: Adding CONTRIBUTING.md [Neil Shephard]
-  e075bdb - 2026-02-16 (origin/main, origin/HEAD, main) Merge pull request #27 from ns-rse/pre-commit-ci-update-config [Neil Shephard]
+  1e4dd47 - 2026-02-23 (HEAD -> ns-rse/amend-fixup-tutorial) fixup! docs: Adding CONTRIBUTING.md <Neil Shephard>
+  fc667f7 - 2026-02-23 Empty commit 2 <Neil Shephard>
+  6dc5179 - 2026-02-23 Empty commit 1 <Neil Shephard>
+  a8eb76e - 2026-02-23 docs: Adding CONTRIBUTING.md <Neil Shephard>
 ```
 
 The final step is to perform the automatic squashing via an "interactive rebase". You need to supply the hash of the
@@ -217,10 +230,9 @@ wrong hash (most probably the hash of the commit you wish to fixup rather than t
 
 ```bash
 git lol
-  819a930 2026-02-23 (HEAD -> ns-rse/amend-fixup-tutorial) Another empty commit for demonstration purposes [Neil Shephard]
-  70f56e3 2026-02-23 Empty commit for demonstration purposes [Neil Shephard]
-  09a65a3 2026-02-23 docs: Adding CONTRIBUTING.md [Neil Shephard]
-  e075bdb 2026-02-16 (origin/main, origin/HEAD, main) Merge pull request #27 from ns-rse/pre-commit-ci-update-config [Neil Shephard]
+  fc667f7 - 2026-02-23 (HEAD -> ns-rse/amend-fixup-tutorial) Empty commit 2 <Neil Shephard>
+  6dc5179 - 2026-02-23 Empty commit 1 <Neil Shephard>
+  a8eb76e - 2026-02-23 docs: Adding CONTRIBUTING.md <Neil Shephard>
 
 cat CONTRIBUTING.md
   # Contributing
@@ -246,8 +258,8 @@ git branch -D amend-fixup-tutorial
 
 In your pairs there are two issue templates in the `python-math` repository that you are using.
 
-- _03 Zero Division Amend and Fixup_
-- _04 Square Root Amend and Fixup_
+- _01 - Add - Amend and Fixup_
+- _02 - Subtract - Amend and Fixup_
 
 Create and assign one of these each and work through the steps. The tasks build on material already covered
 e.g. creating and switching branches and conventions for naming branches and rebasing. Solutions to each step are
@@ -259,73 +271,67 @@ provided but try not to use them instead you can use your `history` to check wha
 
 The instructions should have guided you through.
 
-On the `main` branch of your `python-maths` repository the `divide` function in `pythonmaths/arithmetic.py` should look
+On the `main` branch of your `python-maths` repository the `add` function in `pythonmaths/arithmetic.py` should look
 like the following with four examples.
 
 ```python
-def divide(x: int | float, y: int | float) -> float:
+def add(x: int | float, y: int | float) -> float:
     """
-    Divide x by y.
+    Add two numbers together.
 
     Parameters
     ----------
     x : int | float
-        Numerator for division.
+        The first number to be added.
     y : int | float
-        Denominator for division.
-
+        The second number to be added.
     Returns
     -------
     float
-        The result of dividing `x` by `y`.
+        The sum of `x` and `y`.
 
     Examples
     --------
     >>> from python_math import arithmetic
-    >>> arithmetic.divide(10, 2)
-        5.0
-    >>> arithmetic.divide(5, 2)
-        2.5
-    >>> arithmetic.divide(3, 0)
-        You can not divide by 0, please choose another value for 'y'.
-    >>> arithmetic.divide(1, 0.1)
-        10
+    >>> arithmetic.add(4, 5)
+      9
+    >>> arithmetic.add(1.45, 1.89)
+      3.34
+    >>> arithmetic.add(1, 0.1)
+      10.1
     """
-    return x / y
+    return x + y
 
 ```
 
-The `square_root` function should look like the following.
+The `subtract` function should look like the following.
 
 ``` python
-def square_root(x):
-    """Return the square root of a number.
-
+def subtract(x: int | float, y: int | float) -> float:
+    """
+    Subtract y from x.
     Parameters
-    ==========
+    ----------
     x : int | float
-        The number for which you wish to find the square root.
-
+        First number from which y is subtract.
+    y : int | float
+        Second number to subtract from x.
     Returns
-    =======
+    -------
     float
-        The square root of x.
+        The result of subtracting `y` from `x`.
 
     Examples
-    ========
+    --------
     >>> from python_math import arithmetic
-    >>> arithmetic.square_root(4)
-        2.0
-    >>> arithmetic.square_root(169)
-        13.0
-     >>> arithmetic.square_root(-2)
-         WARNING : you have supplied a negative number, the square root is complex.
-         (8.659560562354934e-17+1.4142135623730951j)
+    >>> arithmetic.subtract(10, 2)
+        8.0
+    >>> arithmetic.subtract(5, 2.5)
+        2.5
+    >>> arithmetic.subtract(-7.1, -1.2)
+        -5.9
     """
-    if x < 0:
-        print("WARNING : you have supplied a negative number, the square root is complex.")
-    return (x) ** (1 / 2)
-
+    return x - y
 ```
 
 :::::::::::::::::::::::::::::::::
@@ -334,13 +340,13 @@ def square_root(x):
 ### Squashing commits
 
 If  you forgot to use `git commit --fixup` you can still combine
-commits before making pull requests using an interactive rebase `git rebase -i`.  We've already touched on `git rebase`
-in the context of using `--autosquash` after `--fixup` but it's a very flexible and powerful component of Git and it also
+commits before making pull requests using an interactive rebase `git rebase -i`.  We've already touched on `git rebase -i`
+in the context of using `--autosquash` after `--fixup` but it's a very flexible and powerful component of Git as it
 allows you to "squash" commits on the same branch.
 
 We will now make a few commits to our branch and then squash them via an interactive rebase. This helps keep commits
-that you will merge into `main` atomic since even if you've been using `--amend` or `--fixup` to sequentially update
-commits you may still have several commits on a branch which can be combined into a single informative commit that is
+that you will merge into `main` atomic as even if you've been using `--amend` or `--fixup` to sequentially update
+commits you may still have several commits on a branch which can be combined into a single "atomic" commit that is
 ready for merging into the `main` branch.
 
 Returning to the `python-maths` repository we will make a series of empty commits on a new branch and then undertake an
@@ -483,11 +489,11 @@ Squash of empty commits 1-5
 
 This is an example of how to squash commits and combines the original commits...
 
-+ Commit 1
-+ Commit 2
-+ Commit 3
-+ Commit 4
-+ Commit 5
+- Commit 1
+- Commit 2
+- Commit 3
+- Commit 4
+- Commit 5
 ```
 
 When done save and exit (in `nano` use `Ctrl + O` then `Ctrl + X`). You should be informed the rebase was successful and
@@ -569,9 +575,9 @@ doing so in some situations.
 
 ## Use force cautiously
 
-If anyone else has `git pull` the branch you are working on or if the changes have been merged into `main` (or another
-branch) using these commands then `git push --force` will cause a lot of headaches so make sure no one else is working
-on your branches and don't force push to branches that have already been merged.
+If anyone else has `git pull` the branch you are working on, made changes and pushed them or if changes have been merged
+into `main` (or another branch) using these commands then `git push --force` will cause a lot of headaches so make sure
+no one else is working on your branches and don't force push to branches that have already been merged.
 
 `--force-with-lease` offers some protection against the problems that can arise and `--force-if-includes` helps catch if
 you haven't `git pull` any changes that may be on the `origin`.
@@ -594,7 +600,8 @@ commit with all the changes you would like to group the changes into a number of
 module/class that has been changed.
 
 Fortunately this is possible using `git add --patch` (or just `-p` flag for short) which allows you to choose which
-hunks of a file you wish to include in a commit. We can work through this in an example with our `python-maths` package.
+hunks (sections) of a file you wish to include in a commit. We can work through this in an example with our
+`python-maths` package.
 
 ### Make some changes to `pythonmaths/arithmetic.py`
 
@@ -693,7 +700,7 @@ We can now commit the changes to the `multiply()` function keeping changes atomi
 functions.
 
 ``` bash
-git commit -m "docs(arithmetic): Improve docstring of multiply() function."
+git commit -m "docs(arithmetic): improve docstring of multiply() function"
 ```
 
 Since we know the only outstanding change is to the docstring of the `add()` function (we can check with `git diff` to
@@ -749,7 +756,7 @@ relates to. There are keywords to start your commit message with that are self-e
 - `test:`
 
 If changes relate to a specific component or "scope" of a repository that can be included in parentheses afterwards. For
-example the Zero Division issue in `python-maths` relates to the `arithmetic` module so might be started with
+example the _Add examples to Addition_ issue in `python-maths` relates to the `arithmetic` module so might be started with
 `fix(arithmetic)`.
 
 You don't have to use [Conventional Commits][concommit] but do try and use informative titles and add more detail if
@@ -757,14 +764,10 @@ needs be to your commit messages. You don't want your history to look like this.
 
 ![[XKCD Git Commit](https://xkcd.com/1296/)](https://imgs.xkcd.com/comics/git_commit_2x.png)
 
-Commit messages should explain _why_ you have made changes, the code itself shows _what_ has changed.
+**Commit messages should explain _why_ you have made changes, the code itself shows _what_ has changed.**
 
 ::::::::::::::::::::::::::::::::::::: keypoints
 
-- Global configuration is via `.gitconfig`
-- Local configuration is via `.git/config` and takes precedence over Global.
-- Configuration can be done at the command line or by editing files.
-- Ignore files using `.gitignore`.
 - Make commits atomic, i.e. small and focused using `git commit --amend` and `git commit --fixup`, better still make
   life easier using `git absorb`.
 - `git rebase --interactive` can be used to squash commits.
