@@ -28,20 +28,13 @@ exercises: 2
 Hooks are actions, typically one or more scripts, that are run in response to a particular event. Git has a number of
 stages at which hooks can be run and events such as `commit`, `push`, `pull` all have hooks that can run `pre` (before)
 or `post` (after) the action and these are _really_ useful for helping automate your workflow as they can capture
-problems with linting and tests much earlier in the development cycle than for example Continuous Integration failing
-after pull requests have been made.
+problems with linting and tests much earlier in the development cycle than Continuous Integration failing after pull
+requests have been made.
 
 In a Git repository hooks live in the `.git/hooks` directory and are short [Bash][bash] scripts that are executed at the
 relevant stage. We can list the contents of this directory with `ls -lha .git/hooks` and you will see there are a number
 of executable files with names that indicate at what stage they are run but all have the `.sample` extension which means
 they are _not_ executed in response to any of the actions.
-
-:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: instructor
-
-Make sure the audience understands what the `commit`, `push` and `pull` events are and they are actions for git to
-make on the repository at different stages in the Git workflow.
-
-::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 
 ``` output
 cd ~/work/git/hub/ns-rse
@@ -68,9 +61,9 @@ drwxr-xr-x neil neil 4.0 KB Fri Feb 23 10:40:46 2024 ..
 
 ```
 
-If you create a repository on [GitHub][gh], [GitLab][gl] or another forge when you clone it locally these samples are
-created on your system. They are _not_ part of the repository itself and can not be found on the forge (i.e. GitHub or
-GitLab) as files under the `.git` directory are not under version control by default.
+If you create a repository on [GitHub][gh], [GitLab][gl] or another forge then when you clone it locally these samples
+are created on your system. They are _not_ part of the repository itself and can not be found on the forge (i.e. GitHub
+or GitLab) as files under the `.git` directory are not under version control by default.
 
 ::::::::::::::::::::::::::::::::::::: challenge
 
@@ -90,10 +83,12 @@ Lets take a look at the hooks in the [`python-maths`][pm] repository you have cl
 Git will have populated the `.git/hooks` directory automatically when you cloned the [`python-maths`][pm].
 
 1. Change directory to the cloned `python-maths` directory.
-2. Look at the file `.git/hooks/pre-push.sample`.
+2. Activate the [uv][uv] virtual environment.
+3. Look at the file `.git/hooks/pre-push.sample`.
 
 ``` bash
 ❱ cd ~/path/to/cloned/repository/python-maths
+❱ source .venv/bin/activate
 ❱ cat .git/hooks/pre-push.sample
 #!/bin/sh
 
@@ -128,7 +123,8 @@ do
         # Handle delete
         :
     else
-        if test "$remote_oid" = "$zero"
+
+      if test "$remote_oid" = "$zero"
         then
             # New branch, examine all commits
             range="$local_oid"
@@ -229,9 +225,11 @@ exec git pull
 
 ## Extra Setup
 
-This section requires you to either install `pre-commit` at the system level or setup a Virtual Environment.
+This section requires you to either install `pre-commit` at the system level or have it setup in your Virtual
+Environment. If you have worked through all the setup instructions which included cloning the `python-maths` repository
+and installing it under a virtual environment you should have `pre-commit` installed.
 
-Instructions on doing so can be found at the bottom of the [document](hooks.md#installing-pre-commit).
+If not instructions on doing so can be found at the bottom of the [document](hooks.md#installing-pre-commit).
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -274,123 +272,20 @@ base, making some changes and committing them.
 other than Python. Many Linux systems have [pre-commit][pc] in their package management systems so if you are using
 Linux or OSX you can install these at the system level.
 
-However, for this section of the course you should install [Miniconda][miniconda3] so we can install
+However, for this section of the course you should install [uv][uv] so we can install
 [`pre-commit`][pc] in a Conda environment to leverage it. There are instructions at the bottom of this page on how to
 install Miniconda. Once you have done so you can proceed with creating a conda environment. The steps to do so are
 
-1. Create a Conda environment called `python-maths` with `conda create -n python-maths python=3.11 pre-commit`
-2. Activate the newly created `python-maths` environment.
+1. Create a [`uv`][uv] environment `uv venv --python 3.14` in the `python-maths` repository.
+2. Activate the newly created environment.
 3. Install `pre-commit` in the `python-maths` repository.
 
 ``` bash
-❱ conda create -n python-maths python=3.11 pre-commit
-Retrieving notices: done
-Channels:
- - conda-forge
- - nodefaults
-Platform: linux-64
-Collecting package metadata (repodata.json): done
-Solving environment: done
-
-## Package Plan ##
-
-  environment location: /home/neil/miniforge3/envs/python-maths
-
-  added / updated specs:
-    - pre-commit
-    - python=3.11
-
-
-The following packages will be downloaded:
-
-    package                    |            build
-    ---------------------------|-----------------
-    _openmp_mutex-4.5          |           20_gnu          28 KB  conda-forge
-    bzip2-1.0.8                |       hda65f42_9         254 KB  conda-forge
-    cffi-2.0.0                 |  py311h03d9500_1         296 KB  conda-forge
-    cfgv-3.5.0                 |     pyhd8ed1ab_0          13 KB  conda-forge
-    distlib-0.4.0              |     pyhd8ed1ab_0         269 KB  conda-forge
-    filelock-3.24.3            |     pyhd8ed1ab_0          24 KB  conda-forge
-    identify-2.6.16            |     pyhd8ed1ab_0          77 KB  conda-forge
-    importlib-metadata-8.7.0   |     pyhe01879c_1          34 KB  conda-forge
-    libexpat-2.7.4             |       hecca717_0          75 KB  conda-forge
-    libgcc-15.2.0              |      he0feb66_18        1017 KB  conda-forge
-    libgcc-ng-15.2.0           |      h69a702a_18          27 KB  conda-forge
-    libgomp-15.2.0             |      he0feb66_18         589 KB  conda-forge
-    libnsl-2.0.1               |       hb9d3cd8_1          33 KB  conda-forge
-    libstdcxx-15.2.0           |      h934c35e_18         5.6 MB  conda-forge
-    libxcrypt-4.4.36           |       hd590300_1          98 KB  conda-forge
-    nodeenv-1.10.0             |     pyhd8ed1ab_0          40 KB  conda-forge
-    pip-26.0.1                 |     pyh8b19718_0         1.1 MB  conda-forge
-    platformdirs-4.9.2         |     pyhcf101f3_0          25 KB  conda-forge
-    pre-commit-4.5.1           |     pyha770c72_0         196 KB  conda-forge
-    python-3.11.14             |hd63d673_3_cpython        29.5 MB  conda-forge
-    python_abi-3.11            |          8_cp311           7 KB  conda-forge
-    pyyaml-6.0.3               |  py311h3778330_1         201 KB  conda-forge
-    typing_extensions-4.15.0   |     pyhcf101f3_0          50 KB  conda-forge
-    ukkonen-1.1.0              |  py311hdf67eae_0          15 KB  conda-forge
-    virtualenv-20.38.0         |     pyhcf101f3_0         4.4 MB  conda-forge
-    wheel-0.46.3               |     pyhd8ed1ab_0          31 KB  conda-forge
-    yaml-0.2.5                 |       h280c20c_3          83 KB  conda-forge
-    zipp-3.23.0                |     pyhcf101f3_1          24 KB  conda-forge
-    ------------------------------------------------------------
-                                           Total:        44.0 MB
-
-The following NEW packages will be INSTALLED:
-
-  _openmp_mutex      conda-forge/linux-64::_openmp_mutex-4.5-20_gnu
-  bzip2              conda-forge/linux-64::bzip2-1.0.8-hda65f42_9
-  ca-certificates    conda-forge/noarch::ca-certificates-2026.1.4-hbd8a1cb_0
-  cffi               conda-forge/linux-64::cffi-2.0.0-py311h03d9500_1
-  cfgv               conda-forge/noarch::cfgv-3.5.0-pyhd8ed1ab_0
-  distlib            conda-forge/noarch::distlib-0.4.0-pyhd8ed1ab_0
-  filelock           conda-forge/noarch::filelock-3.24.3-pyhd8ed1ab_0
-  icu                conda-forge/linux-64::icu-78.2-h33c6efd_0
-  identify           conda-forge/noarch::identify-2.6.16-pyhd8ed1ab_0
-  importlib-metadata conda-forge/noarch::importlib-metadata-8.7.0-pyhe01879c_1
-  ld_impl_linux-64   conda-forge/linux-64::ld_impl_linux-64-2.45.1-default_hbd61a6d_101
-  libexpat           conda-forge/linux-64::libexpat-2.7.4-hecca717_0
-  libffi             conda-forge/linux-64::libffi-3.5.2-h3435931_0
-  libgcc             conda-forge/linux-64::libgcc-15.2.0-he0feb66_18
-  libgcc-ng          conda-forge/linux-64::libgcc-ng-15.2.0-h69a702a_18
-  libgomp            conda-forge/linux-64::libgomp-15.2.0-he0feb66_18
-  liblzma            conda-forge/linux-64::liblzma-5.8.2-hb03c661_0
-  libnsl             conda-forge/linux-64::libnsl-2.0.1-hb9d3cd8_1
-  libsqlite          conda-forge/linux-64::libsqlite-3.51.2-hf4e2dac_0
-  libstdcxx          conda-forge/linux-64::libstdcxx-15.2.0-h934c35e_18
-  libuuid            conda-forge/linux-64::libuuid-2.41.3-h5347b49_0
-  libxcrypt          conda-forge/linux-64::libxcrypt-4.4.36-hd590300_1
-  libzlib            conda-forge/linux-64::libzlib-1.3.1-hb9d3cd8_2
-  ncurses            conda-forge/linux-64::ncurses-6.5-h2d0b736_3
-  nodeenv            conda-forge/noarch::nodeenv-1.10.0-pyhd8ed1ab_0
-  openssl            conda-forge/linux-64::openssl-3.6.1-h35e630c_1
-  packaging          conda-forge/noarch::packaging-26.0-pyhcf101f3_0
-  pip                conda-forge/noarch::pip-26.0.1-pyh8b19718_0
-  platformdirs       conda-forge/noarch::platformdirs-4.9.2-pyhcf101f3_0
-  pre-commit         conda-forge/noarch::pre-commit-4.5.1-pyha770c72_0
-  pycparser          conda-forge/noarch::pycparser-2.22-pyh29332c3_1
-  python             conda-forge/linux-64::python-3.11.14-hd63d673_3_cpython
-  python_abi         conda-forge/noarch::python_abi-3.11-8_cp311
-  pyyaml             conda-forge/linux-64::pyyaml-6.0.3-py311h3778330_1
-  readline           conda-forge/linux-64::readline-8.3-h853b02a_0
-  setuptools         conda-forge/noarch::setuptools-82.0.0-pyh332efcf_0
-  tk                 conda-forge/linux-64::tk-8.6.13-noxft_h366c992_103
-  typing_extensions  conda-forge/noarch::typing_extensions-4.15.0-pyhcf101f3_0
-  tzdata             conda-forge/noarch::tzdata-2025c-hc9c84f9_1
-  ukkonen            conda-forge/linux-64::ukkonen-1.1.0-py311hdf67eae_0
-  virtualenv         conda-forge/noarch::virtualenv-20.38.0-pyhcf101f3_0
-  wheel              conda-forge/noarch::wheel-0.46.3-pyhd8ed1ab_0
-  yaml               conda-forge/linux-64::yaml-0.2.5-h280c20c_3
-  zipp               conda-forge/noarch::zipp-3.23.0-pyhcf101f3_1
-  zstd               conda-forge/linux-64::zstd-1.5.7-hb78ec9c_6
-
-
-Proceed ([y]/n)? y
-...
-
-❱ conda activate python-maths
-(python-maths) ❱ pre-commit install
-pre-commit installed at .git/hooks/pre-commit
+cd ~/work/git/hub/ns-rse/python-maths
+uv venv
+source .venv/bin/activate   # This is for GNU/Linux, if on windows read the output from the previous command
+uv pip install -e . --group dev
+pre-commit install
 ```
 
 ::::::::::::::::::::::::::::::::::::: challenge
@@ -415,7 +310,7 @@ We can look at the `.git/hooks/pre-commit` file that we were told was installed.
 # ID: 138fd403232d2ddd5efb44317e38bf03
 
 # start templated
-INSTALL_PYTHON=/home/neil/miniconda3/envs/python-maths/bin/python
+INSTALL_PYTHON=/home/neil/work/git/hub/ns-rse/python-maths/.venv/bin/python
 ARGS=(hook-impl --config=.pre-commit-config.yaml --hook-type=pre-commit)
 # end templated
 
@@ -447,7 +342,7 @@ your local clone.
 ``` bash
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v4.5.0 # Use the ref you want to point at
+    rev: v6.0.0 # Use the ref you want to point at
     hooks:
       - id: check-case-conflict
       - id: check-docstring-first
@@ -466,31 +361,34 @@ repos:
         types: [python, yaml, markdown]
 
   - repo: https://github.com/DavidAnson/markdownlint-cli2
-    rev: v0.11.0
+    rev: v0.21.0
     hooks:
       - id: markdownlint-cli2
         args: []
 
   - repo: https://github.com/asottile/pyupgrade
-    rev: v3.15.0
+    rev: v3.21.2
     hooks:
       - id: pyupgrade
         args: [--py38-plus]
 
   - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: v1.8.0
+    rev: v1.19.1
     hooks:
       - id: mypy
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    # Ruff version.
-    rev: v0.4.2
+    rev: v0.17.7
     hooks:
-      - id: ruff
+      # Run the linter.
+      - id: ruff-check
         args: [--fix, --exit-non-zero-on-fix, --show-fixes]
+      # Run the formatter.
+      - id: ruff-format
+
 
   - repo: https://github.com/psf/black-pre-commit-mirror
-    rev: 23.12.1
+    rev: 26.1.0
     hooks:
       - id: black
         types: [python]
@@ -499,14 +397,14 @@ repos:
       - id: black-jupyter
 
   - repo: https://github.com/adamchainz/blacken-docs
-    rev: 1.16.0
+    rev: 1.20.0
     hooks:
       - id: blacken-docs
         additional_dependencies:
           - black==22.12.0
 
   - repo: https://github.com/codespell-project/codespell
-    rev: v2.2.6
+    rev: v2.4.1
     hooks:
       - id: codespell
 
@@ -516,7 +414,7 @@ repos:
       - id: prettier
 
   - repo: https://github.com/numpy/numpydoc
-    rev: v1.6.0
+    rev: v1.11.0
     hooks:
       - id: numpydoc-validation
         exclude: |
@@ -547,7 +445,7 @@ The top-level section `repos:` defines a list of the repositories that are inclu
 ### `- repo: https://github.com/<USER_OR_ORG>/<REPOSITORY>`
 
 Each `repo` is then defined, the first line states where the repository is hosted and these are typically, although not
-always on [GitHub][gh]. The first one is for `pre-commit-hooks` that come from the developers of `pre-commit`
+always, on [GitHub][gh]. The first one is for `pre-commit-hooks` that come from the developers of `pre-commit`
 itself. Other configured repositories are
 
 - `markdownlint-cli2`
@@ -569,8 +467,8 @@ have been applied to releases of the hook. In this example the revision of the `
 ### `hooks:`
 
 There then follows another entry called `hooks:` which defines a list of `- id:` and each of these is the name of a
-particular hook that will be run. There are hooks enabled for the following. They are fairly self-explanatory but the
-[hooks][pc-hooks] page often has a one-line explanation of what the hooks enable.
+particular hook that is provided by the `repo` and will be run. There are hooks enabled for the following. They are
+fairly self-explanatory but the [hooks][pc-hooks] page often has a one-line explanation of what the hooks enable.
 
 - `check-case-conflict`
 - `check-docstring-first`
@@ -626,7 +524,7 @@ the `repo` and its associated `rev`.
 ``` bash
 grep -A1 numpydoc .pre-commit-config.yaml  | grep -B1 rev
   - repo: https://github.com/numpy/numpydoc
-    rev: v1.10.0
+    rev: v1.11.0
 ```
 
 We see that it is `v1.10.0` that is currently configured for [`numpydoc`][numpydoc].
@@ -965,7 +863,7 @@ will be able to `pre-commit install` in any repository without first having to a
 
 ## GNU/Linux
 
-Note you will need to have `root` access to install packages on your Linux system.
+Note you will need to have `root` access or be in the `sudo` group  to install packages on your Linux system.
 
 ``` bash
 # Arch Linux
@@ -1001,62 +899,41 @@ The other option is to install `pre-commit` within a Python Virtual Environment.
 these then you can simply `pip install pre-commit` and you are good to go, although note that `pre-commit` will need
 installing in _every_ new environment you create that you want to use it.
 
-If you are not familiar with Python Virtual Environments you can follow the instructions below to install and setup
-[miniconda3][miniconda3] or [miniforge3][miniforge3].
-
-::::::::::::::::::::::::::::::::::::: callout
-
-## Anaconda Licensing
-
-It is important to fully understand and adhere to the [Anaconda Licensing][anacondalicense] which permits
-the use of their software (including Miniconda) in educational and research environments _only_ if there is no
-commercial benefit. If the work you undertake involves commercial collaboration you should seek alternative solutions
-for virtual environments (e.g. [uv][uv], [miniforge3][miniforge3] or [virtualenvwrapper][virtualenvwrapper]).
-
-::::::::::::::::::::::::::::::::::::::::::::::::
+If you are not familiar with Python Virtual Environments you should follow to [install uv][uv_install] and [create a
+virtual environment][uv_venv] and install [`pre-commit`][pc].
 
 ::::::::::::::::::::::::::::::::::::: challenge
 
-:::::::::::::::::::::::: solution
+## GNU/Linux and OSX
 
-## Installing Miniconda/Miniforge3
-
-Please follow the instructions at [Installing Miniconda](https://docs.anaconda.com/free/miniconda/miniconda-install/)
-for your Operating System.
-
-Should you chose to use `miniforge3` the downloads and installation instructions for different operating systems can be
-found on their [install instructions][miniforge3-install].
+```shell
+curl -LsSf https://astral.sh/uv/install.sh | sh
+uv venv --python 3.14
+uv pip install pre-commit
+```
 
 :::::::::::::::::::::::::::::::::
 
 :::::::::::::::::::::::: solution
 
-## Creating A Virtual Environment with pre-commit
+## Windows
 
-Once installed you will have to create a virtual environment and install both Python and [pre-commit][pc]. If you have
-installed Miniconda as described above you open a terminal (Windows use the Git Bash Shell) and create a Virtual
-Environment called `git-collaboation`.
-
-``` bash
-conda create --name python-maths python=3.13 pre-commit
-conda activate python-maths
-which {python,pre-commit}
+```shell
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+uv venv --python 3.14
+uv pip install pre-commit
 ```
 
 :::::::::::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
-[anacondalicense]: https://www.anaconda.com/blog/update-on-anacondas-terms-of-service-for-academia-and-research
 [bash]: https://www.gnu.org/software/bash/
 [black]: https://black.readthedocs.io/en/stable/index.html
 [gh]: https://github.com
 [gl]: https://gitlab.com
 [grep]: https://en.wikipedia.org/wiki/Grep
 [homebrew]: https://brew.sh
-[miniconda3]: https://docs.anaconda.com/free/miniconda/
-[miniforge3]: https://conda-forge.org/
-[miniforge3-install]: https://github.com/conda-forge/miniforge
 [numpydoc]: https://github.com/numpy/numpydoc
 [numpydocstyle]: https://numpydoc.readthedocs.io/en/latest/format.html
 [pc]: https://pre-commit.com
@@ -1068,5 +945,6 @@ which {python,pre-commit}
 [pm]: https://github.com/FAIR2-for-research-software/python-maths
 [ruff]: https://astral.sh/ruff
 [uv]: https://docs.astral.sh/uv/
-[virtualenvwrapper]: https://rse.shef.ac.uk/blog/2024-08-13-python-virtualenvwrapper/
+[uv_install]: https://docs.astral.sh/uv/getting-started/installation/#__tabbed_1_2
+[uv_venv]: https://docs.astral.sh/uv/pip/environments/
 [yaml]: https://yaml.org
